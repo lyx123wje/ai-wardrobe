@@ -6,24 +6,52 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "需要相机权限来拍摄衣物照片",
+        "NSPhotoLibraryAddUsageDescription": "需要相册权限来选择衣物照片",
+        "NSPhotoLibraryUsageDescription": "需要相册权限来选择衣物照片",
+        "NSLocationWhenInUseUsageDescription": "需要位置权限获取当地天气信息"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-sqlite",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "需要相册权限来选择衣物照片",
+          "cameraPermission": "需要相机权限来拍摄衣物照片"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "需要位置权限获取当地天气信息"
+        }
+      ]
+    ]
   }
 }
